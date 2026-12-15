@@ -106,6 +106,9 @@ h2{font:700 22px/1.1 var(--f-display);letter-spacing:.03em;text-transform:upperc
 .info ol{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px;line-height:1.35}
 .info .subs button.it{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:12px 4px;font-weight:500;font-size:15px;color:var(--ink)}
 .info .subs button.it:disabled{opacity:.5}
+.info .subs button.it .sub{display:block;margin-top:2px;color:var(--muted)}
+.info details.more{margin-top:12px}
+.info details.more summary{cursor:pointer;font-weight:600;padding:10px 0;color:var(--ink)}
 .info .err{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:14px;line-height:1.35}
 
 .exh .st{font:600 14px var(--f-mono);white-space:nowrap;padding-top:2px}
@@ -221,7 +224,7 @@ select.big{width:100%;height:48px;border:1px solid var(--line);border-radius:10p
 <div id="sheet"></div>
 <nav class="tabbar" id="tabs" aria-label="Seções"></nav>
 
-<script src="exercicios.js?v=13"></script>
+<script src="exercicios.js?v=14"></script>
 <script>
 (function(){
 'use strict';
@@ -707,8 +710,14 @@ function openInfo(en,exid){
  function names(a){return a.map(function(k){return ML[k]}).join(', ')}
  var lg='<div class="lg"><span><i style="background:var(--red)"></i><b>Principal:</b> '+esc(names(d.p))+'</span>'+(d.a.length?'<span><i style="background:var(--aux)"></i><b>Auxiliares:</b> '+esc(names(d.a))+'</span>':'')+'</div>';
  var body='<div class="info">'+EXI.fig(d.p,d.a)+lg+'<h3>Como executar</h3><ol>'+d.t.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol><p class="err"><b>Erro comum:</b> '+esc(d.e)+'</p>'+(d.own?'':'<p class="small" style="margin-top:10px">'+esc(EXI.note)+'</p>')+'</div>';
- var sb=EXI.subs(en.n),ss=S.sessions[S.sid],sh='';
- if(sb.length){sh='<h3>Opções para substituir</h3><div class="subs">'+sb.map(function(n){var i2=idByName(n),dup=!i2||(ss&&ss.ord.indexOf(i2)>=0);return '<button type="button" class="it" data-a="subst" data-ex="'+esc(exid)+'" data-id="'+esc(i2||'')+'"'+(dup?' disabled':'')+'>'+esc(n)+(dup?' <span class="small">(já no treino)</span>':'')+'</button>'}).join('')+'</div><p class="small" style="margin-top:6px">Toque numa opção para trocar neste treino. As séries já lançadas e a nota passam para o novo exercício.</p>'}
+ var sb=EXI.subs(en.n),ss=S.sessions[S.sid],sh='',seen={};
+ function sbtn(n,g){var i2=idByName(n),dup=!i2||(ss&&ss.ord.indexOf(i2)>=0),m=names(EXI.get(n,g).p);return '<button type="button" class="it" data-a="subst" data-ex="'+esc(exid)+'" data-id="'+esc(i2||'')+'"'+(dup?' disabled':'')+'>'+esc(n)+(dup?' <span class="small">(já no treino)</span>':'')+(m?'<span class="small sub">Principal: '+esc(m)+'</span>':'')+'</button>'}
+ seen[norm(en.n)]=1;sb.forEach(function(n){seen[norm(n)]=1});
+ if(sb.length)sh='<h3>Opções para substituir</h3><div class="subs">'+sb.map(function(n){var c=catalog().filter(function(x){return norm(x[1])===norm(n)})[0];return sbtn(n,c?c[2]:en.g)}).join('')+'</div>';
+ var mp=d.p,mg=[];catalog().forEach(function(c){if(seen[norm(c[1])])return;if(EXI.get(c[1],c[2]).p.some(function(k){return mp.indexOf(k)>=0}))mg.push(c)});
+ mg.sort(function(a,b){return (a[2]===en.g?0:1)-(b[2]===en.g?0:1)||a[1].localeCompare(b[1],'pt-BR')});
+ if(mg.length)sh+='<details class="more"><summary>Mais opções que trabalham o mesmo músculo ('+mg.length+')</summary><div class="subs">'+mg.map(function(c){return sbtn(c[1],c[2])}).join('')+'</div></details>';
+ if(sh)sh+='<p class="small" style="margin-top:6px">Toque numa opção para trocar neste treino. As séries já lançadas e a nota passam para o novo exercício.</p>';
  body=body.replace(/<\/div>$/,sh+'</div>');
  S.sheet={mode:'info'};
  document.getElementById('sheet').innerHTML='<div class="sheet" data-a="sclose"><div class="panel" role="dialog" aria-label="Como fazer o exercício"><header><h2>'+esc(en.n)+'</h2><button type="button" class="link" data-a="sclose">Fechar</button></header><div class="plist">'+body+'</div></div></div>'}
@@ -844,7 +853,7 @@ function migrateAlias(){
  S.sessions=d.sessions||{};
  S.body=d.body||{};Object.keys(S.body).forEach(function(k){var e=S.body[k];if(!e||!e.v||!Object.keys(e.v).length)delete S.body[k]});
  migratePant();migrateAlias();render();
- if(!window.EXI||EXI.v!==13)showUpd('Atualização incompleta. Toque para corrigir',hardRefresh);
+ if(!window.EXI||EXI.v!==14)showUpd('Atualização incompleta. Toque para corrigir',hardRefresh);
  if('serviceWorker' in navigator){
   var hadCtl=!!navigator.serviceWorker.controller,shown=false;
   navigator.serviceWorker.addEventListener('controllerchange',function(){

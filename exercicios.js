@@ -72,7 +72,7 @@ var RAW=[
 'Barra fixa supinada|la|bi,ro|Mãos na largura dos ombros, palmas para você;Suba até o queixo passar da barra, peito alto;Desça controlado até esticar quase por completo|Meia repetição, sem descer completamente',
 'Puxada pela frente pegada aberta|la|bi,ro,tp|Segure aberto, polegar junto aos dedos;Peito alto e levemente inclinado para trás;Puxe a barra até a clavícula|Puxar a barra atrás da nuca',
 'Puxada supinada|la|bi|Mãos na largura dos ombros, palmas para você;Cotovelos descem rente ao corpo;Controle a subida até alongar o dorsal|Jogar o tronco para trás',
-'Puxada com triângulo|la|bi,ro|Pegada neutra (palmas frente a frente);Peito alto e cotovelos rente ao corpo;Leve o triângulo até a parte alta do abdômen|Encurtar o movimento e puxar só com os braços',
+'Puxada com triângulo|la|bi,ro|Pegada neutra (palmas frente a frente), tronco levemente inclinado para trás;Peito alto e cotovelos descendo rente ao corpo;Puxe o triângulo até a altura do queixo, na parte alta do peito|Encurtar o movimento e puxar só com os braços',
 'Puxada unilateral na polia|la|bi,ro|Sente firme e puxe um braço por vez;Cotovelo desce rente ao corpo;Volte devagar, alongando o dorsal|Girar o tronco para ajudar',
 'Pulldown com braços estendidos|la|tr|Braços quase retos, tronco levemente inclinado;Desça a barra em arco até as coxas;Mantenha o abdômen firme|Dobrar os cotovelos e puxar com o tríceps',
 'Remada curvada com barra|la,ro|bi,dp,lo,tp|Tronco inclinado ~45°, coluna neutra e joelhos flexionados;Puxe a barra até a parte baixa do abdômen;Cotovelos para trás, rente ao corpo|Arredondar a lombar ou usar impulso do tronco',
@@ -83,14 +83,14 @@ var RAW=[
 'Remada serrote (unilateral com halter)|la,ro|bi,dp|Apoie joelho e mão no banco, coluna neutra;Puxe o halter em direção ao quadril, cotovelo junto ao corpo;Desça até alongar sem girar o tronco|Girar o tronco para subir mais carga',
 'Remada unilateral na polia|la,ro|bi,dp|Coluna neutra e tronco estável;Puxe o cotovelo para trás, rente ao corpo;Controle a volta, alongando o dorsal|Rodar o corpo junto com a puxada',
 'Remada na máquina articulada|la,ro|bi,dp|Peito apoiado no suporte, ombros baixos;Puxe até as escápulas se juntarem;Volte devagar sem soltar a carga|Encolher os ombros ao puxar',
-'Remada alta na polia|ro,tp|dp,bi|Puxe a corda em direção ao rosto, cotovelos altos;Escápulas juntas no final;Mantenha o tronco firme|Usar o corpo para arremessar a carga',
+'Remada alta na polia|dl,tp|bi,da|Barra reta ou corda na polia baixa, pegada na largura dos ombros e barra rente ao corpo;Puxe levando os cotovelos para cima e para os lados, sempre mais altos que as mãos, até a altura do peito ou dos ombros;Desça devagar, sem deixar o peso puxar os ombros|Puxar com os braços, subir os cotovelos além da linha dos ombros ou balançar o tronco',
 'Pullover com halter (costas)|la|pe,tr|Deitado, halter com as duas mãos acima do peito;Desça atrás da cabeça, cotovelos levemente dobrados;Volte em arco sentindo o dorsal|Arquear a lombar demais na descida',
 'Encolhimento com halteres|tp|an,ro|Braços estendidos ao lado do corpo;Suba os ombros em direção às orelhas, sem girar;Segure um instante no alto e desça devagar|Fazer círculos com os ombros',
 'Encolhimento com barra|tp|an,ro|Barra na frente do corpo, braços retos;Suba os ombros direto para cima;Segure um instante e desça controlado|Dobrar os cotovelos para ajudar',
 'Remada iso-lateral na máquina de anilhas|la,ro|bi,dp,tp|Ajuste o assento para as manoplas ficarem na altura do meio do peito;Cada braço trabalha de forma independente: puxe os cotovelos para trás, rente ao corpo;Aperte as escápulas no final e volte devagar, alongando as costas|Girar o tronco para ajudar o lado mais fraco',
 'Remada linear na máquina de anilhas|la,ro|bi,dp,tp|Apoie o peito na almofada e firme os pés na plataforma;Puxe as manoplas levando os cotovelos em direção ao quadril;Junte as escápulas no final e volte devagar, sem soltar a carga|Tirar o peito da almofada e usar impulso do tronco',
 /* QUADRÍCEPS */
-'Agachamento no Smith|qu|gl,ad|Pés um pouco à frente da barra, costas apoiadas na posição neutra;Desça até as coxas ficarem pelo menos paralelas ao chão;Joelhos acompanham a direção dos pés|Deixar os calcanhares saírem do chão',
+'Agachamento no Smith|qu|gl,ad|Barra na parte alta das costas e pés um pequeno passo à frente dela, na largura dos ombros;Peito alto e coluna neutra; desça até as coxas ficarem pelo menos paralelas ao chão;Joelhos acompanham a direção dos pés e o peso fica no pé inteiro|Deixar os calcanhares saírem do chão ou arredondar a lombar no fundo',
 'Leg 45|qu|gl,ad|Pés na largura dos ombros, costas e quadril apoiados;Desça até ~90° nos joelhos sem o quadril descolar;Empurre pelo meio do pé, sem travar os joelhos|Deixar o quadril levantar do banco no fundo',
 'Rack|qu|gl,ad,lo|Barra apoiada na parte alta das costas, abdômen firme;Desça controlado com joelhos na direção dos pés;Suba empurrando o chão com o pé inteiro|Deixar os joelhos caírem para dentro',
 'Cadeira extensora|qu||Ajuste o encosto para o joelho ficar alinhado ao eixo;Suba sem balançar o corpo e aperte o quadríceps no topo;Desça devagar, sem deixar o peso bater|Usar impulso para subir a carga',
@@ -256,7 +256,7 @@ var FAM=[
  ['Remada','Remada sentada na máquina','Remada linear na máquina de anilhas','Remada iso-lateral na máquina de anilhas','Remada baixa com triângulo','Remada na máquina articulada','Remada unilateral ou baixa','Remada unilateral na polia','Remada serrote (unilateral com halter)'],
  ['Remada curvada com barra','Remada Pendlay','Remada cavalinho (barra T)','Remada linear na máquina de anilhas','Remada serrote (unilateral com halter)','Remada iso-lateral na máquina de anilhas','Remada na máquina articulada','Remada'],
  ['Pullover na polia','Pulldown com braços estendidos','Pullover com halter (costas)'],
- ['Encolhimento com halteres','Encolhimento com barra','Remada alta na polia','Face pull na corda'],
+ ['Encolhimento com halteres','Encolhimento com barra','Remada alta na polia','Remada alta pegada aberta'],
  ['Agachamento no Smith','Agachamento livre','Agachamento frontal','Agachamento hack','Agachamento pendular','Agachamento em V (V-squat)','Rack','Agachamento goblet','Leg 45'],
  ['Leg 45','Leg press horizontal','Leg press 45° unilateral','Agachamento hack','Agachamento em V (V-squat)','Agachamento no Smith'],
  ['Agachamento búlgaro','Afundo com halteres','Passada andando','Avanço no Smith','Subida no banco (step-up)','Agachamento sumô'],
@@ -264,7 +264,7 @@ var FAM=[
  ['Cadeira flexora','Mesa flexora','Flexora unilateral','Flexora unilateral em pé','Flexora em pé na máquina','Flexora na polia','Mesa flexora unilateral','Cadeira flexora unilateral','Mesa flexora nórdica (nordic curl)'],
  ['Stiff','Stiff com barra','Stiff com halteres','Stiff unilateral','Stiff no Smith','Levantamento terra romeno','Bom dia (good morning)','Levantamento terra convencional','Levantamento terra sumô','Hiperextensão lombar'],
  ['Elevação pélvica com barra','Elevação pélvica na máquina','Extensão de quadril na polia','Glúteo na máquina (coice)','Agachamento búlgaro','Levantamento terra sumô'],
- ['Elevação lateral na polia','Elevação lateral na máquina','Elevação lateral com halter','Elevação lateral','Elevação lateral sentado com halteres','Elevação lateral unilateral na polia','Elevação lateral deitado de lado','Elevação lateral por trás na polia','Remada alta pegada aberta'],
+ ['Elevação lateral na polia','Elevação lateral na máquina','Elevação lateral com halter','Elevação lateral','Elevação lateral sentado com halteres','Elevação lateral unilateral na polia','Elevação lateral deitado de lado','Elevação lateral por trás na polia','Remada alta pegada aberta','Remada alta na polia'],
  ['Crucifixo inverso','Crucifixo inverso na máquina','Crucifixo inverso com halteres','Crucifixo inverso na polia','Face pull na corda','Elevação posterior unilateral na polia'],
  ['Desenvolvimento','Desenvolvimento com halteres','Desenvolvimento com barra','Desenvolvimento na máquina','Desenvolvimento no Smith','Desenvolvimento Arnold'],
  ['Elevação frontal com halteres','Elevação frontal na polia','Elevação frontal com anilha'],
@@ -286,7 +286,7 @@ function subs(name){
   f.map(function(n,j){return [Math.abs(j-i),j,n]}).filter(function(x){return x[0]>0}).sort(function(a,b){return a[0]-b[0]||a[1]-b[1]}).forEach(function(x){var q=nrm(x[2]);if(!seen[q]){seen[q]=1;out.push(x[2])}})});
  return out.slice(0,6)}
 window.EXI={
- v:13,
+ v:14,
  ml:ML,
  get:function(name,group){
   var r=BY[nrm(name)];if(r)return {p:r.p,a:r.a,t:r.t,e:r.e,own:true};
