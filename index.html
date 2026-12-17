@@ -232,9 +232,9 @@ select.big{width:100%;height:48px;border:1px solid var(--line);border-radius:10p
 'use strict';
 
 /* ---------- catálogo e planos ---------- */
-var BUILD='v28 · 17/12/2026';
+var BUILD='v29 · 17/12/2026';
 var TEMAS=[
- {id:'padrao',n:'Padrão',d:'Neutro: o visual original',c:['#C8261E','#2457B8','#E0A91B'],bn:'maromba',tc:'#E8EAE4',tcd:'#0F1112',f:'',b:''},
+ {id:'padrao',n:'Padrão',d:'Neutro: o visual original',c:['#C8261E','#2457B8','#E0A91B'],bn:'padrao',tc:'#E8EAE4',tcd:'#0F1112',f:'',b:''},
  {id:'escala',n:'Escala Zero',d:'Do átomo ao cosmos',c:['#7C4DFF','#E0278C','#FFD84D'],bn:'cientista',tc:'#100E2B',tcd:'#100E2B',f:'',b:'atom'},
  {id:'cordel',n:'Cordel do Tempo',d:'Colorido, letra de cordel',c:['#C4281C','#F2B630','#1F6F9F'],bn:'cordel',tc:'#F6E7C1',tcd:'#F6E7C1',f:'Londrina+Solid&family=Poppins:wght@400;500;600;700',b:'<b>Cordel do Tempo</b> · treino de respeito'},
  {id:'natal',n:'Natal',d:'Boas festas, Papai Noel',c:['#D8322A','#F6C945','#14402F'],bn:'natal',tc:'#0E2F24',tcd:'#0E2F24',f:'Mountains+of+Christmas:wght@700&family=Poppins:wght@400;500;600;700',b:'<b>Boas festas</b> · treino de Natal'},
@@ -995,6 +995,7 @@ html[data-tema="escala"] .sheet{background:rgba(8,6,26,.7)}
 html[data-tema="escala"] .panel{background:linear-gradient(180deg,#1A1740,#100E2B 38%);border-top:1px solid var(--line)}
 html[data-tema="escala"] .bd .m.p{fill:var(--red);stroke:var(--red)}
 html[data-tema="escala"] #wm{display:block}
+html[data-tema="anos80"] .br .bb{image-rendering:pixelated}
 #wm{position:fixed;inset:0;z-index:5;pointer-events:none;overflow:hidden}
 #wm i{position:absolute;display:block;border-radius:50%;background-size:cover;background-position:center;opacity:.2;mix-blend-mode:screen;-webkit-mask-image:radial-gradient(circle,#000 52%,transparent 71%);mask-image:radial-gradient(circle,#000 52%,transparent 71%)}
 #wm i:nth-child(1){width:170px;height:170px;left:-40px;top:9%;background-image:url(img/marca/atomo.webp)}
