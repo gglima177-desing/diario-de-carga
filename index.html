@@ -879,12 +879,22 @@ function migrateAlias(){
   s.ord.slice().forEach(function(id,ix){var en=s.ex[id];if(!en||id===undefined)return;var r=rule(en.n);if(!r||id===r.id||s.ex[r.id])return;
    en.n=r.n;en.g=r.g;s.ex[r.id]=en;delete s.ex[id];s.ord[ix]=r.id;mod=true});
   if(mod)Store.saveSession(sid)})}
+/* medição da balança Fitdays de 02/12/2026, inserida uma única vez */
+function seedBody(){
+ var SEED=[{id:'fit20261202',date:'2026-12-02',v:{peso:101.6,gord_pct:29.9,gord_kg:30.4,musc_kg:66.4,esq_kg:40.9,magra_kg:71.2,agua_pct:51.4,visc:12,tmb:1910,idade:47,imc:32.8}}];
+ var done={};try{done=JSON.parse(localStorage.getItem('dc-seed')||'{}')}catch(e){}
+ SEED.forEach(function(e){
+  if(done[e.id])return;done[e.id]=1;
+  if(Object.keys(S.body).some(function(k){return S.body[k].date===e.date}))return;
+  S.body[e.id]={id:e.id,date:e.date,ts:Date.parse(e.date+'T08:00:00'),v:e.v};Store.saveSession(e.id)});
+ try{localStorage.setItem('dc-seed',JSON.stringify(done))}catch(e){}}
 (async function boot(){
  await Store.init();
  var d=await Store.load();
  S.cfg=Object.assign({program:'p5',custom:{},rest:90,remind:4},d.cfg||{});if(!S.cfg.custom)S.cfg.custom={};
  S.sessions=d.sessions||{};
  S.body=d.body||{};Object.keys(S.body).forEach(function(k){var e=S.body[k];if(!e||!e.v||!Object.keys(e.v).length)delete S.body[k]});
+ seedBody();
  migratePant();migrateAlias();render();
  if(!window.EXI||EXI.v!==14)showUpd('Atualização incompleta. Toque para corrigir',hardRefresh);
  if('serviceWorker' in navigator){
