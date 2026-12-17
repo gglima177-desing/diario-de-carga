@@ -230,6 +230,7 @@ select.big{width:100%;height:48px;border:1px solid var(--line);border-radius:10p
 'use strict';
 
 /* ---------- catálogo e planos ---------- */
+var BUILD='v25 · 17/12/2026';
 var GROUPS=['Peito','Costas','Quadríceps','Posterior','Panturrilha','Ombro lateral','Ombro posterior','Ombro frontal','Bíceps','Tríceps','Abdutores','Abdômen'];
 var BAND=['Peito','Costas','Quadríceps','Posterior','Ombro lateral','Bíceps','Tríceps'];
 var CAT={
@@ -536,7 +537,7 @@ function renderHist(){
  h+='<section class="sec"><span class="lbl">Backup</span><div class="card"><p class="small" style="margin-top:0">'+'Seus treinos ficam só neste aparelho e funcionam sem internet. Se você limpar os dados do navegador ou desinstalar o app, o histórico some. Por isso exporte o backup de vez em quando.'+(S.cfg.lastBackup?' Último backup: '+esc(fmtShort(new Date(S.cfg.lastBackup).getFullYear()+'-'+p2(new Date(S.cfg.lastBackup).getMonth()+1)+'-'+p2(new Date(S.cfg.lastBackup).getDate())))+'.':' Você ainda não fez nenhum backup.')+'</p><div class="row" style="margin-top:10px">'
  +(Store.dl?'<button type="button" class="btn ghost sm" data-a="exjson">Backup (JSON)</button><button type="button" class="btn ghost sm" data-a="excsv">Treinos (CSV)</button><button type="button" class="btn ghost sm" data-a="exbody">Medidas (CSV)</button>':'')
  +'<label class="btn ghost sm">Importar backup<input class="vh" type="file" accept=".json,application/json" data-f="import"></label></div></div></section>'
- +'<section class="sec"><span class="lbl">Aplicativo</span><div class="card"><p class="small" style="margin-top:0">Se algo não abrir ou parecer desatualizado, toque abaixo com internet ligada. Seus treinos e medidas não são apagados.</p><button type="button" class="btn ghost sm" data-a="hard">Atualizar app</button></div></section>';
+ +'<section class="sec"><span class="lbl">Aplicativo</span><div class="card"><p class="small" style="margin-top:0">Se algo não abrir ou parecer desatualizado, toque abaixo com internet ligada. Seus treinos e medidas não são apagados.</p><p class="small">Versão instalada: <b>'+BUILD+'</b></p><button type="button" class="btn ghost sm" data-a="hard">Atualizar app</button></div></section>';
  return h}
 
 /* ---------- render ---------- */
@@ -819,9 +820,12 @@ window.addEventListener('pagehide',function(){Store.flush()});
 /* ---------- início ---------- */
 function showUpd(txt,fn){if(document.querySelector('.upd'))return;var b=document.createElement('button');b.type='button';b.className='upd';b.textContent=txt;b.onclick=fn;document.body.appendChild(b)}
 function hardRefresh(){try{Store.flush()}catch(e){}
+ toast('Atualizando… aguarde');
  var jobs=[];if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!=='dc-fonts'}).map(function(k){return caches.delete(k)}))}));
  if(navigator.serviceWorker)jobs.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))}));
- Promise.all(jobs).catch(function(){}).then(function(){location.reload()})}
+ Promise.all(jobs).catch(function(){}).then(function(){
+  /* renova também o cache HTTP do navegador, para o recarregamento pegar os arquivos novos */
+  return Promise.all(['index.html','exercicios.js?v=14','sw.js'].map(function(u){return fetch(u,{cache:'reload'}).catch(function(){})}))}).then(function(){location.reload()})}
 /* Corrige panturrilhas criadas à mão: grupo certo e mesmo exercício do plano (idempotente). */
 function migratePant(){
  var CAN={'pant-pe':'Panturrilha em pé','pant-sen':'Panturrilha sentada'},ch=false;
@@ -859,7 +863,9 @@ function migrateAlias(){
   navigator.serviceWorker.addEventListener('controllerchange',function(){
    if(!hadCtl||shown)return;shown=true;
    showUpd('Nova versão disponível. Toque para atualizar',function(){Store.flush();location.reload()})});
-  navigator.serviceWorker.register('sw.js').catch(function(){})}
+  navigator.serviceWorker.register('sw.js').then(function(reg){
+   function chk(){try{reg.update()}catch(e){}}
+   chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})}).catch(function(){})}
 })();
 })();
 </script>
